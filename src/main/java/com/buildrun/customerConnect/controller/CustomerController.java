@@ -45,9 +45,7 @@ public class CustomerController {
     @GetMapping(path = "/{customerId}")
     public ResponseEntity<CustomerEntity> findById(@PathVariable("customerId") Long customerId){
         var customer = customerService.findById(customerId);
-        return customer.isPresent() ?
-                ResponseEntity.ok(customer.get()) :
-                ResponseEntity.notFound().build();
+        return customer.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @PutMapping(path = "/{customerId}")
