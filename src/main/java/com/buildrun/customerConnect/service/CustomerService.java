@@ -70,7 +70,7 @@ public class CustomerService {
     private void updateFields(UpdateCustomerDto dto, Optional<CustomerEntity> customer) {
         if (hasText(dto.name())) customer.get().setName(dto.name());
         if (hasText(dto.email())) customer.get().setEmail(dto.email());
-        if (hasText(dto.phoneNumber())) customer.get().setEmail(dto.phoneNumber());
+        if (hasText(dto.phoneNumber())) customer.get().setPhoneNumber(dto.phoneNumber());
     }
 
     public boolean deleteById(Long customerId) {
