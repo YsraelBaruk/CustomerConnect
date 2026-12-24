@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
 
+@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping(path = "/customers")
 public class CustomerController {
